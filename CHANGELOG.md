@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Fixed `NoMethodError` when the session has no `oidc` data; the callback now raises `CallbackStateMismatchError` instead
+
 ## v1.5.0
 
 * Added support for JWT headers

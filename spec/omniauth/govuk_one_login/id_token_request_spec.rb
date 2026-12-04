@@ -35,6 +35,16 @@ describe OmniAuth::GovukOneLogin::IdTokenRequest do
       end
     end
 
+    context "when the session has no oidc data" do
+      let(:session) { {} }
+
+      before { stub_id_token_request(code: code, body: token_response_body) }
+
+      it "does not raise a NoMethodError" do
+        expect { subject.request_id_token }.not_to raise_error
+      end
+    end
+
     context "when the request fails" do
       before do
         stub_id_token_request(
