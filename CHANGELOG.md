@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.5.2
 
 * Fixed `NoMethodError` when the session has no `oidc` data; the callback now raises `CallbackStateMismatchError` instead
 
