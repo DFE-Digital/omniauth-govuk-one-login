@@ -60,10 +60,10 @@ module OmniAuth
       end
 
       def get_oidc_value_from_session(key)
-        oidc_session = session[:oidc]
+        oidc_session = session[:oidc]&.symbolize_keys
         return if oidc_session.nil?
 
-        oidc_session.symbolize_keys[key]
+        oidc_session[key]
       end
     end
   end

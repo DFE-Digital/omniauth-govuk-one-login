@@ -26,17 +26,17 @@ describe OmniAuth::GovukOneLogin::IdToken do
   end
   let(:private_key) { IdpFixtures.private_keys.first }
   let(:signing_algorithm) { "ES256" }
+  let(:client) { MockClient.new(signing_algorithm: signing_algorithm) }
 
   subject do
     OmniAuth::GovukOneLogin::IdToken.new(
-      client:,
+      client: client,
       access_token: "super-sekret-token",
       id_token: jwt,
       expires_in: 900,
       token_type: "Bearer"
     )
   end
-  let(:client) { MockClient.new }
 
   describe "#verify_nonce" do
     context "when the nonce matches the nonce in the session" do
@@ -78,7 +78,7 @@ describe OmniAuth::GovukOneLogin::IdToken do
 
   describe "#decoded_id_token" do
     context "when all fields pass validation" do
-      context "when signing_algorithm is ES256 " do
+      context "when the signing algorithm is ES256" do
         it "returns the decoded ID token" do
           expect(subject.send(:decoded_id_token)).to include(
             "aud" => jwt_aud,
@@ -91,15 +91,13 @@ describe OmniAuth::GovukOneLogin::IdToken do
         end
       end
 
-      context "when signing_algorithm is RS256 " do
+      context "when the signing algorithm is RS256" do
         let(:private_key) { IdpFixtures.rsa_256_private_keys.first }
         let(:signing_algorithm) { "RS256" }
         let(:client) do
           MockClient.new(
-            {
-              signing_algorithm:,
-              idp_configuration: MockIdpConfiguration.new(signing_algorithm:)
-            }
+            idp_configuration: MockIdpConfiguration.new(signing_algorithm: signing_algorithm),
+            signing_algorithm: signing_algorithm
           )
         end
 
