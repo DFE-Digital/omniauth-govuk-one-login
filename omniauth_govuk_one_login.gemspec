@@ -30,7 +30,7 @@ Gem::Specification.new do |s|
   }
 
   s.add_dependency "faraday", "~> 2.13"
-  s.add_dependency "jwt", "~> 2.10"
+  s.add_dependency "jwt", ">= 2.10", "< 4.0"
   s.add_dependency "omniauth", "~> 2.1"
 
   s.add_development_dependency "activesupport", "~> 8.0"
@@ -38,6 +38,6 @@ Gem::Specification.new do |s|
   s.add_development_dependency "rake", "~> 13.3"
   s.add_development_dependency "rspec", "~> 3.13"
   s.add_development_dependency "rubocop", "~> 1.76"
-  s.add_development_dependency "simplecov", "~> 0.22"
+  s.add_development_dependency "simplecov", "~> 1.0"
   s.add_development_dependency "webmock", "~> 3.25"
 end

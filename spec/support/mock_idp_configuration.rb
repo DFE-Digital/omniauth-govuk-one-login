@@ -30,10 +30,10 @@ class MockIdpConfiguration
   end
 
   def public_keys
-    if signing_algorithm == "ES256"
-      IdpFixtures.public_keys
-    else
+    if signing_algorithm == "RS256"
       IdpFixtures.rsa_256_public_keys
+    else
+      IdpFixtures.public_keys
     end
   end
 end
