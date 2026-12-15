@@ -24,18 +24,18 @@ describe OmniAuth::GovukOneLogin::BackchannelLogoutUtility do
   end
   let(:private_key) { IdpFixtures.private_keys.first }
   let(:signing_algorithm) { "ES256" }
+  let(:body) { default_jwks_response_body }
 
   subject do
     described_class.new(
       client_id: ClientFixtures.client_id,
-      idp_base_url: IdpFixtures.base_url,
-      idp_configuration: MockIdpConfiguration.new(signing_algorithm:)
+      idp_base_url: IdpFixtures.base_url
     )
   end
 
   before do
     stub_openid_configuration_request
-    stub_jwks_request
+    stub_jwks_request(body: body)
   end
 
   describe "#get_sub!" do
@@ -69,7 +69,7 @@ describe OmniAuth::GovukOneLogin::BackchannelLogoutUtility do
     before { subject.send(:logout_token, jwt) }
 
     context "when all fields pass validation" do
-      context "with ES256 algorithm" do
+      context "with the ES256 signing algorithm" do
         it "returns the decoded logout token" do
           expect(subject.send(:decoded_logout_token)).to include(
             "aud" => jwt_aud,
@@ -82,12 +82,23 @@ describe OmniAuth::GovukOneLogin::BackchannelLogoutUtility do
         end
       end
 
-      context "with RS256 algorithm" do
+      context "with the RS256 signing algorithm" do
         let(:private_key) { IdpFixtures.rsa_256_private_keys.first }
         let(:signing_algorithm) { "RS256" }
+        let(:body) { rsa_256_jwks_response_body }
 
         it "returns the decoded logout token" do
-          expect(subject.send(:decoded_logout_token)).to include(
+          idp_config = OmniAuth::GovukOneLogin::IdpConfiguration.new(
+            idp_base_url: IdpFixtures.base_url,
+            signing_algorithm: signing_algorithm
+          )
+          backchannel_logout_utility = OmniAuth::GovukOneLogin::BackchannelLogoutUtility.new(
+            client_id: ClientFixtures.client_id,
+            idp_configuration: idp_config
+          )
+          backchannel_logout_utility.send(:logout_token, jwt)
+
+          expect(backchannel_logout_utility.send(:decoded_logout_token)).to include(
             "aud" => jwt_aud,
             "exp" => jwt_exp,
             "iat" => jwt_iat,

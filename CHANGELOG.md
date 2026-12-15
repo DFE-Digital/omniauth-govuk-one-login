@@ -1,8 +1,17 @@
 # Changelog
 
-## v1.5.2
+## v1.7.1
 
-* Fixed `NoMethodError` when the session has no `oidc` data; the callback now raises `CallbackStateMismatchError` instead
+* Synced with upstream [OPSS 1.7.0](https://github.com/OfficeForProductSafetyAndStandards/omniauth-govuk-one-login), which brings space-separated default scope, JWKS public key caching, and a `request.base_url` fallback when `omniauth.origin` is missing
+* Bumped Ruby to 3.4.13
+
+## 1.6.1
+
+* Make key symbolisation safer
+
+## 1.6.0
+
+* Added support for RS256 signing algorithm (thanks to [Catalin Voineag](https://github.com/CatalinVoineag))
 
 ## v1.5.0
 

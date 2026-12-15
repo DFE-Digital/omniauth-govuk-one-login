@@ -14,12 +14,12 @@ describe OmniAuth::GovukOneLogin::Client do
       private_key: ClientFixtures.private_key,
       redirect_uri: ClientFixtures.redirect_uri,
       private_key_kid: ClientFixtures.private_key_kid,
-      scope: "openid,email",
+      signing_algorithm: IdpFixtures.signing_algorithm,
+      scope: "openid email",
       ui_locales: "en",
       vtr: ["Cl.Cm"],
       pkce: true,
-      userinfo_claims: [],
-      signing_algorithm: "ES256"
+      userinfo_claims: []
     )
 
     expect(subject.client_id).to eq(ClientFixtures.client_id)
@@ -27,11 +27,11 @@ describe OmniAuth::GovukOneLogin::Client do
     expect(subject.private_key).to eq(ClientFixtures.private_key)
     expect(subject.redirect_uri).to eq(ClientFixtures.redirect_uri)
     expect(subject.private_key_kid).to eq(ClientFixtures.private_key_kid)
-    expect(subject.scope).to eq("openid,email")
+    expect(subject.signing_algorithm).to eq(IdpFixtures.signing_algorithm)
+    expect(subject.scope).to eq("openid email")
     expect(subject.ui_locales).to eq("en")
     expect(subject.vtr).to eq(["Cl.Cm"])
     expect(subject.pkce).to eq(true)
     expect(subject.userinfo_claims).to eq([])
-    expect(subject.signing_algorithm).to eq("ES256")
   end
 end
